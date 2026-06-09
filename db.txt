@@ -1,0 +1,347 @@
+
+Магазин Игрушек
+-- Создание базы данных
+CREATE DATABASE IF NOT EXISTS toy_fabric;
+USE toy_fabric;
+
+-- Таблица ролей
+CREATE TABLE IF NOT EXISTS Roles (
+    role_id INT PRIMARY KEY AUTO_INCREMENT,
+    role_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- Таблица пользователей
+CREATE TABLE IF NOT EXISTS Users (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    passw VARCHAR(255) NOT NULL,
+    first_name VARCHAR(100),
+    last_name VARCHAR(100),
+    role_id INT,
+    FOREIGN KEY (role_id) REFERENCES Roles(role_id)
+);
+
+-- Таблица категорий
+CREATE TABLE IF NOT EXISTS Categories (
+    category_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL
+);
+
+-- Таблица производителей
+CREATE TABLE IF NOT EXISTS Manufacturers (
+    manufacture_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL
+);
+
+-- Таблица поставщиков
+CREATE TABLE IF NOT EXISTS Suppliers (
+    supplier_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    contact_info TEXT
+);
+
+-- Таблица товаров
+CREATE TABLE IF NOT EXISTS Products (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(200) NOT NULL,
+    category_id INT,
+    manufacture_id INT,
+    supplier_id INT,
+    price DECIMAL(10, 2) NOT NULL,
+    unit VARCHAR(20) DEFAULT 'шт',
+    quantity INT DEFAULT 0,
+    discount DECIMAL(5, 2) DEFAULT 0,
+    image_path VARCHAR(500),
+    FOREIGN KEY (category_id) REFERENCES Categories(category_id),
+    FOREIGN KEY (manufacture_id) REFERENCES Manufacturers(manufacture_id),
+    FOREIGN KEY (supplier_id) REFERENCES Suppliers(supplier_id)
+);
+
+-- Таблица статусов заказов
+CREATE TABLE IF NOT EXISTS Status (
+    status_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL
+);
+
+-- Таблица заказов
+CREATE TABLE IF NOT EXISTS Orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    status_id INT,
+    address TEXT,
+    order_date DATE,
+    FOREIGN KEY (user_id) REFERENCES Users(user_id),
+    FOREIGN KEY (status_id) REFERENCES Status(status_id)
+);
+
+-- Таблица элементов заказа
+CREATE TABLE IF NOT EXISTS OrderItems (
+    order_item_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT,
+    product_id INT,
+    quantity INT NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES Orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES Products(product_id)
+);
+
+
+
+1. Магазин стройматериалов (building_materials)
+-- Создание базы данных
+CREATE DATABASE IF NOT EXISTS building_materials;
+USE building_materials;
+
+-- Таблица ролей
+CREATE TABLE IF NOT EXISTS Roles (
+    role_id INT PRIMARY KEY AUTO_INCREMENT,
+    role_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- Таблица пользователей
+CREATE TABLE IF NOT EXISTS Users (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    passw VARCHAR(255) NOT NULL,
+    first_name VARCHAR(100),
+    last_name VARCHAR(100),
+    role_id INT,
+    FOREIGN KEY (role_id) REFERENCES Roles(role_id)
+);
+
+-- Таблица категорий
+CREATE TABLE IF NOT EXISTS Categories (
+    category_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL
+);
+
+-- Таблица производителей
+CREATE TABLE IF NOT EXISTS Manufacturers (
+    manufacture_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL
+);
+
+-- Таблица поставщиков
+CREATE TABLE IF NOT EXISTS Suppliers (
+    supplier_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    contact_info TEXT
+);
+
+-- Таблица товаров (стройматериалы)
+CREATE TABLE IF NOT EXISTS Products (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(200) NOT NULL,
+    category_id INT,
+    manufacture_id INT,
+    supplier_id INT,
+    price DECIMAL(10, 2) NOT NULL,
+    unit VARCHAR(20) DEFAULT 'шт',
+    quantity INT DEFAULT 0,
+    discount DECIMAL(5, 2) DEFAULT 0,
+    image_path VARCHAR(500),
+    FOREIGN KEY (category_id) REFERENCES Categories(category_id),
+    FOREIGN KEY (manufacture_id) REFERENCES Manufacturers(manufacture_id),
+    FOREIGN KEY (supplier_id) REFERENCES Suppliers(supplier_id)
+);
+
+-- Таблица статусов заказов
+CREATE TABLE IF NOT EXISTS Status (
+    status_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL
+);
+
+-- Таблица заказов
+CREATE TABLE IF NOT EXISTS Orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    status_id INT,
+    address TEXT,
+    order_date DATE,
+    FOREIGN KEY (user_id) REFERENCES Users(user_id),
+    FOREIGN KEY (status_id) REFERENCES Status(status_id)
+);
+
+-- Таблица элементов заказа
+CREATE TABLE IF NOT EXISTS OrderItems (
+    order_item_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT,
+    product_id INT,
+    quantity INT NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES Orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES Products(product_id)
+);
+
+
+
+2. Магазин велосипедов (bicycle_shop)
+-- Создание базы данных
+CREATE DATABASE IF NOT EXISTS bicycle_shop;
+USE bicycle_shop;
+
+-- Таблица ролей
+CREATE TABLE IF NOT EXISTS Roles (
+    role_id INT PRIMARY KEY AUTO_INCREMENT,
+    role_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- Таблица пользователей
+CREATE TABLE IF NOT EXISTS Users (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    passw VARCHAR(255) NOT NULL,
+    first_name VARCHAR(100),
+    last_name VARCHAR(100),
+    role_id INT,
+    FOREIGN KEY (role_id) REFERENCES Roles(role_id)
+);
+
+-- Таблица категорий
+CREATE TABLE IF NOT EXISTS Categories (
+    category_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL
+);
+
+-- Таблица производителей
+CREATE TABLE IF NOT EXISTS Manufacturers (
+    manufacture_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL
+);
+
+-- Таблица поставщиков
+CREATE TABLE IF NOT EXISTS Suppliers (
+    supplier_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    contact_info TEXT
+);
+
+-- Таблица товаров (велосипеды)
+CREATE TABLE IF NOT EXISTS Products (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(200) NOT NULL,
+    category_id INT,
+    manufacture_id INT,
+    supplier_id INT,
+    price DECIMAL(10, 2) NOT NULL,
+    unit VARCHAR(20) DEFAULT 'шт',
+    quantity INT DEFAULT 0,
+    discount DECIMAL(5, 2) DEFAULT 0,
+    image_path VARCHAR(500),
+    FOREIGN KEY (category_id) REFERENCES Categories(category_id),
+    FOREIGN KEY (manufacture_id) REFERENCES Manufacturers(manufacture_id),
+    FOREIGN KEY (supplier_id) REFERENCES Suppliers(supplier_id)
+);
+
+-- Таблица статусов заказов
+CREATE TABLE IF NOT EXISTS Status (
+    status_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL
+);
+
+-- Таблица заказов
+CREATE TABLE IF NOT EXISTS Orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    status_id INT,
+    address TEXT,
+    order_date DATE,
+    FOREIGN KEY (user_id) REFERENCES Users(user_id),
+    FOREIGN KEY (status_id) REFERENCES Status(status_id)
+);
+
+-- Таблица элементов заказа
+CREATE TABLE IF NOT EXISTS OrderItems (
+    order_item_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT,
+    product_id INT,
+    quantity INT NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES Orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES Products(product_id)
+);
+
+
+3. Книжный магазин (book_store)
+-- Создание базы данных
+CREATE DATABASE IF NOT EXISTS book_store;
+USE book_store;
+
+-- Таблица ролей
+CREATE TABLE IF NOT EXISTS Roles (
+    role_id INT PRIMARY KEY AUTO_INCREMENT,
+    role_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- Таблица пользователей
+CREATE TABLE IF NOT EXISTS Users (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    passw VARCHAR(255) NOT NULL,
+    first_name VARCHAR(100),
+    last_name VARCHAR(100),
+    role_id INT,
+    FOREIGN KEY (role_id) REFERENCES Roles(role_id)
+);
+
+-- Таблица категорий (жанры книг)
+CREATE TABLE IF NOT EXISTS Categories (
+    category_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL
+);
+
+-- Таблица производителей (издательства)
+CREATE TABLE IF NOT EXISTS Manufacturers (
+    manufacture_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL
+);
+
+-- Таблица поставщиков
+CREATE TABLE IF NOT EXISTS Suppliers (
+    supplier_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    contact_info TEXT
+);
+
+-- Таблица товаров (книги)
+CREATE TABLE IF NOT EXISTS Products (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(200) NOT NULL,
+    category_id INT,
+    manufacture_id INT,
+    supplier_id INT,
+    price DECIMAL(10, 2) NOT NULL,
+    unit VARCHAR(20) DEFAULT 'шт',
+    quantity INT DEFAULT 0,
+    discount DECIMAL(5, 2) DEFAULT 0,
+    image_path VARCHAR(500),
+    FOREIGN KEY (category_id) REFERENCES Categories(category_id),
+    FOREIGN KEY (manufacture_id) REFERENCES Manufacturers(manufacture_id),
+    FOREIGN KEY (supplier_id) REFERENCES Suppliers(supplier_id)
+);
+
+-- Таблица статусов заказов
+CREATE TABLE IF NOT EXISTS Status (
+    status_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL
+);
+
+-- Таблица заказов
+CREATE TABLE IF NOT EXISTS Orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    status_id INT,
+    address TEXT,
+    order_date DATE,
+    FOREIGN KEY (user_id) REFERENCES Users(user_id),
+    FOREIGN KEY (status_id) REFERENCES Status(status_id)
+);
+
+-- Таблица элементов заказа
+CREATE TABLE IF NOT EXISTS OrderItems (
+    order_item_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT,
+    product_id INT,
+    quantity INT NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES Orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES Products(product_id)
+);
+
+
